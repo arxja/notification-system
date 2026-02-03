@@ -1,73 +1,63 @@
-# React + TypeScript + Vite
+# Notification System — Frontend ✨
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is the React + TypeScript frontend for the Notification System demo. Built with Vite for fast refresh and a minimal component set to list, preview, and mark notifications as read.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🧩 Stack
 
-## React Compiler
+- React 19 + TypeScript
+- Vite for bundling
+- Tailwind + utility components
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+---
 
-## Expanding the ESLint configuration
+## 🚀 Development
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. Install dependencies
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+cd frontend
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. Run dev server
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+Open the app (default Vite port 5173). The frontend expects the backend API at `http://localhost:5500` by default — see `src/api/notifications.ts` and update if your backend runs on a different port.
+
+---
+
+## API Integration
+
+Endpoints used by the frontend:
+
+- GET `/api/notifications?userId=<id>` — fetch notifications
+- PATCH `/api/notifications/:id/read` — mark one as read
+- PATCH `/api/notifications/:id/read-all` — mark all as read
+
+Tip: There is a small typo in the current `src/api/notifications.ts` implementation for `markAsRead` (`notifications`). Update it to:
+
+```ts
+export const markAsRead = async (id: string) => {
+  await fetch(`http://localhost:5500/api/notifications/${id}/read`, {
+    method: "PATCH",
+  });
+};
+```
+
+---
+
+## 🧪 Notes & Known Issues
+
+- Auth is stubbed on the backend (dummy user). Replace `auth.middleware.js` with your real auth flow for production.
+- No optimistic UI handling currently; marking as read refreshes from the API.
+
+---
+
+## Contributing
+
+PRs welcome — please add tests or a short description of changes.
