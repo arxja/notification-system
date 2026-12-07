@@ -4,6 +4,11 @@
 
 ---
 
+>[!NOTE]
+>This is an **educational** and **experimental** project
+
+---
+
 ## 🔧 Features
 
 - Persisted notifications in MongoDB
